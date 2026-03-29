@@ -1,0 +1,19 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the Docker image
+      run: |
+        TIMESTAMP=$(date +%s)
+        docker build . --file Dockerfile --tag eckert:${TIMESTAMP}
+        docker login -u cn-north-4@HPUATM7ORHNU33ONJWLN -p fc0e08e281dd301ef0cded1aca0c5141ed116d698aeea600d62aa4c6ae607c3c swr.cn-north-4.myhuaweicloud.com
+        docker tag eckert:${TIMESTAMP} swr.cn-north-4.myhuaweicloud.com/orion/eckert:${TIMESTAMP}
+        docker push swr.cn-north-4.myhuaweicloud.com/orion/eckert:${TIMESTAMP}
+

@@ -1,0 +1,17 @@
+# 数据库配置
+db:
+  dsn: "root:123456@tcp(localhost:3306)/library?charset=utf8mb4&parseTime=True&loc=Local"
+# Redis配置
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+# 日志配置
+logger:
+  level: "info"
+# Repo配置（统一管理所有Repo类型，一键切换）
+repo:
+  book_repo_type: "mysql"        # 生产用mysql，测试用mock
+  borrow_repo_type: "mysql"
+  user_repo_type: "mysql"
+  user_score_repo_type: "mysql"

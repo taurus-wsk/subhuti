@@ -1,0 +1,30 @@
+[project]
+name = "subhuti-cli"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "black>=26.1.0",
+    "langchain~=1.2.0", # 自动获取 1.2.x 最新补丁版（如 1.2.0→1.2.10）
+    "langchain-community~=0.4.1", # 自动获取 0.4.x 最新补丁版
+    "langchain-core~=1.2.5", # 自动获取 1.2.x 最新补丁版
+    "langchain-ollama>=1.0.1", # 1.0.1 及以上所有版本（无上限，适合更新频繁的库）
+    # LangGraph（1.x 系列最新版）
+    "langgraph~=1.0.5", # 自动获取 1.0.x 最新补丁版
+    # 基础依赖（稳定版，锁定主版本）
+    "openpyxl>=3.1.5",
+    "playwright>=1.58.0",
+    "prompt-toolkit>=3.0.52",
+    "protobuf>=6.33.5",
+    "psutil>=7.2.2",
+    "pydantic>=2.12.5",
+    "pygments>=2.19.2",
+    "pyinstaller>=6.19.0",
+    "python-dotenv~=1.2.1", # 1.2.x 最新补丁版
+    # 6.0.x 最新补丁版
+    "requests>=2.32.5",
+    # 终端交互
+    "rich>=14.3.3",
+    "sqlalchemy>=2.0.48",
+    "tree-sitter>=0.25.2",
+]

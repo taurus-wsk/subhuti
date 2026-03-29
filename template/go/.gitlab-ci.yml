@@ -1,0 +1,25 @@
+stages:
+  - star
+  - deploy
+
+star:
+  stage: star
+  tags:
+    - shared
+  script:
+    - echo "star"
+  only:
+    - master
+
+deploy:
+  stage: deploy
+  tags:
+    - shared
+  script:
+    - echo "deploy"
+    - sudo -i
+    - kubectl set image deployment/orion-server orion-server=registry.cn-hangzhou.aliyuncs.com/eckert_docker/orion_server:1.0
+
+
+  only:
+    - master

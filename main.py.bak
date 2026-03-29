@@ -1,0 +1,30 @@
+import os
+
+from subhuti.agent.graph import CoderGraph
+from subhuti.node.product_manager import ProductManager
+from subhuti.storage.litesql_client import LiteSQLClient
+from subhuti.utils.path_safety import validate_project_path
+from subhuti.utils.terminal_output import TerminalOutput
+
+
+def main():
+    """须菩提（Subhuti）CLI入口"""
+    # 1. 初始化：获取当前项目路径（终端所在目录）
+    project_path = validate_project_path(os.getcwd())
+
+    # 2. 初始化核心组件
+    terminal = TerminalOutput()
+    db_client = LiteSQLClient(project_path)
+    cg = CoderGraph(project_path)
+
+    pm = ProductManager(project_path)
+
+    # 3. 打印欢迎信息
+    terminal.print_welcome(project_path)
+    ai_response = pm.run("帮我写一个图书管理系统")
+    cg.run()
+    pass
+
+
+if __name__ == "__main__":
+    main()
