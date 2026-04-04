@@ -50,9 +50,9 @@ class CoderGraph:
         return state
 
     def build_chat_prompt_template(
-        self,
-        role_prompt: Optional[str] = None,
-        custom_rules: Optional[List[str]] = None,
+            self,
+            role_prompt: Optional[str] = None,
+            custom_rules: Optional[List[str]] = None,
     ) -> ChatPromptTemplate:
         """
         构建完整的ChatPromptTemplate
